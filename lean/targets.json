@@ -24,6 +24,30 @@
           "value": "这一猜想询问每个复方阵能否经初等行变换化为准 Toeplitz 矩阵，即由一个同阶 Toeplitz 矩阵将选定的整行置零所得的矩阵。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one has no adjacent-index obligation. The empty and full masks are allowed, and the universal input includes zero, singular, and invertible matrices.",
+        "correspondence": {
+          "conclusion": "The target asserts a same-order quasi-Toeplitz representative and an invertible left multiplier whose product is the input.",
+          "correspondence": "Finite indices encode the original row and column bounds, Boolean truth marks retained rows, and an invertible multiplier realizes row equivalence in either direction.",
+          "definitions": "An ordinary Toeplitz matrix has equal adjacent entries on every diagonal. A quasi-Toeplitz matrix is obtained from one such matrix by replacing selected whole rows with zeros.",
+          "hypotheses": "The order is a positive integer and the input is an arbitrary complex square matrix of that order, in keeping with the ambient domain of the paper.",
+          "reviewer": "site-review-RXUEqdZ4HrkF805Q9hLenCS9MuzyGW--RJFX4ae4uJ0",
+          "scope": "The frozen positive proposition covers the full separately numbered Conjecture Five dot Two, with every matrix rank and every positive order.",
+          "source_statement": "Conjecture Five dot Two on page sixteen asks whether every square matrix has a quasi-Toeplitz representative in its row-equivalence class."
+        },
+        "dependencies": "The target uses Mathlib complex numbers, finite square matrices, multiplication, and units. Source definitions and the row-equivalence interpretation come from pages one, sixteen, and eight of the paper.",
+        "domains": "Natural numbers with positive size, complex square matrices on finite row and column indices, and Boolean functions on the row index set.",
+        "evidence": {
+          "audit_sha256": "686d1d5a7cf16c880bab8757cbd17c7240224c09b9733e5e2738bc6af0ad65e9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9aac84378a909b4afa32de847adc74fb0e38f034a4860eb89174c54af2c9b11b"
+        },
+        "nonvacuity": "Positive orders and inputs exist. The zero matrix has the empty-mask representative, and invertible inputs are row equivalent to the identity.",
+        "preparer": "site-publication-509436474f748e0eae73ef95687b08b7329ebbc8",
+        "reviewer": "site-review-RXUEqdZ4HrkF805Q9hLenCS9MuzyGW--RJFX4ae4uJ0",
+        "source_sha256": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799",
+        "target_digest": "f64cea1cb05d37f12c5cec692aec397e4b7de28c3d1bec476dee9e68960ec9f4"
+      },
       "source": {
         "authors": [
           "Ignacio García-Marco",
@@ -36,7 +60,7 @@
         "revision": "509436474f748e0eae73ef95687b08b7329ebbc8",
         "sha256": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f64cea1cb05d37f12c5cec692aec397e4b7de28c3d1bec476dee9e68960ec9f4"
     }
   }

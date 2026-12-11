@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200204-4D45-RowEquivalenceToQuasiToeplitzMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$ and every matrix $A\\in\\mathbb{C}^{n\\times n}$, there exists a quasi-Toeplitz matrix $Q\\in\\mathbb{C}^{n\\times n}$ that is row equivalent to $A$. In matrix form, there is an invertible $P\\in\\mathbb{C}^{n\\times n}$ with $A=PQ$.",
+          "title": "Row equivalence to quasi-Toeplitz matrices",
+          "value": "The conjecture asks whether every complex square matrix has a row-equivalent representative obtained by zeroing whole rows of one Toeplitz matrix of the same order."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$ 和每个复方阵 $A\\in\\mathbb{C}^{n\\times n}$，都存在一个与 $A$ 行等价的准 Toeplitz 矩阵 $Q\\in\\mathbb{C}^{n\\times n}$。用矩阵乘法表示，即存在可逆矩阵 $P\\in\\mathbb{C}^{n\\times n}$ 使得 $A=PQ$。",
+          "title": "准 Toeplitz 矩阵的行等价猜想",
+          "value": "这一猜想询问每个复方阵能否经初等行变换化为准 Toeplitz 矩阵，即由一个同阶 Toeplitz 矩阵将选定的整行置零所得的矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ignacio García-Marco",
+          "Irene Márquez-Corbella",
+          "Daniel Seco"
+        ],
+        "locator": "Page sixteen, Section Five dot Two, Conjecture Five dot Two and the definition of quasi-Toeplitz matrices immediately preceding it. The Toeplitz definition is in Equation One on page one. The proof of Proposition Four dot Three on page eight expresses row operations using an invertible left multiplier.",
+        "path": "README.md",
+        "prior_credit": "Ignacio García-Marco, Irene Márquez-Corbella, and Daniel Seco posed the conjecture in their 2025 preprint and defined quasi-Toeplitz matrices in the preceding paragraph.",
+        "revision": "509436474f748e0eae73ef95687b08b7329ebbc8",
+        "sha256": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799"
+      },
+      "state": "preparing",
+      "target_digest": "f64cea1cb05d37f12c5cec692aec397e4b7de28c3d1bec476dee9e68960ec9f4"
+    }
+  }
 }

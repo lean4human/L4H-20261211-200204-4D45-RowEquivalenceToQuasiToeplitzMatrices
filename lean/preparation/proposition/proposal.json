@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$ and every matrix $A\\in\\mathbb{C}^{n\\times n}$, there exists a quasi-Toeplitz matrix $Q\\in\\mathbb{C}^{n\\times n}$ that is row equivalent to $A$.",
+      "id": "positive-sizes-and-all-complex-matrices",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →\n    ∀ A : Matrix (Fin n) (Fin n) ℂ,\n      ∃ (Q T P : Matrix (Fin n) (Fin n) ℂ) (keep : Fin n → Bool),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $T\\in\\mathbb{C}^{n\\times n}$ is Toeplitz if $T_{i,j}=T_{i+1,j+1}$ for all $1\\le i,j<n$.",
+      "id": "ordinary-toeplitz-diagonals",
+      "lean_fragment": "∃ (Q T P : Matrix (Fin n) (Fin n) ℂ) (keep : Fin n → Bool),\n        (∀ (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n          T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $Q\\in\\mathbb{C}^{n\\times n}$ is quasi-Toeplitz if there are such a matrix $T$ and a set of retained row indices $S\\subseteq\\{1,\\dots,n\\}$ such that, for every $1\\le i,j\\le n$,\n$$\nQ_{i,j}=\\begin{cases}\nT_{i,j},& i\\in S,\\\\\n0,& i\\notin S.\n\\end{cases}\n$$",
+      "id": "quasi-toeplitz-whole-row-mask",
+      "lean_fragment": "∃ (Q T P : Matrix (Fin n) (Fin n) ℂ) (keep : Fin n → Bool),\n        (∀ (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n          T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩) ∧\n        (∀ i j, Q i j = (if keep i = true then T i j else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $S$ may be empty or contain all rows.",
+      "id": "unrestricted-retained-row-set",
+      "lean_fragment": "∃ (Q T P : Matrix (Fin n) (Fin n) ℂ) (keep : Fin n → Bool),\n        (∀ (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n          T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩) ∧\n        (∀ i j, Q i j = (if keep i = true then T i j else 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In matrix form, there is an invertible $P\\in\\mathbb{C}^{n\\times n}$ with $A=PQ$.",
+      "id": "invertible-left-multiplier",
+      "lean_fragment": "        IsUnit P ∧ A = P * Q\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-509436474f748e0eae73ef95687b08b7329ebbc8",
+  "reading": {
+    "en": {
+      "contribution": "A proof gives a quasi-Toeplitz representative for every positive matrix order and every complex square input. A disproof gives an input whose row-equivalence class contains no such representative.",
+      "credit": "Ignacio García-Marco, Irene Márquez-Corbella, and Daniel Seco defined quasi-Toeplitz matrices and proposed Conjecture Five dot Two on page sixteen of their 2025 preprint.",
+      "motivation": "The paper encounters matrices obtained by zeroing whole rows of Toeplitz matrices while factoring matrices of lower rank. The conjecture asks whether a representative of this kind exists in every row-equivalence class of complex square matrices.",
+      "statement": "For every positive integer $n$ and every matrix $A\\in\\mathbb{C}^{n\\times n}$, there exists a quasi-Toeplitz matrix $Q\\in\\mathbb{C}^{n\\times n}$ that is row equivalent to $A$. In matrix form, there is an invertible $P\\in\\mathbb{C}^{n\\times n}$ with $A=PQ$.",
+      "title": "Row equivalence to quasi-Toeplitz matrices"
+    },
+    "zh": {
+      "contribution": "证明需要为任意正阶复方阵给出行等价的准 Toeplitz 代表。否证需要给出一个复方阵，并排除其行等价类中存在这种代表。",
+      "credit": "Ignacio García-Marco、Irene Márquez-Corbella 和 Daniel Seco 在二〇二五年预印本第十六页定义准 Toeplitz 矩阵并提出猜想五点二。",
+      "motivation": "作者在分解低秩矩阵时遇到由 Toeplitz 矩阵整行置零得到的矩阵，并追问每个复方阵的行等价类是否都含有这种代表。",
+      "statement": "对每个正整数 $n$ 和每个复方阵 $A\\in\\mathbb{C}^{n\\times n}$，都存在一个与 $A$ 行等价的准 Toeplitz 矩阵 $Q\\in\\mathbb{C}^{n\\times n}$。用矩阵乘法表示，即存在可逆矩阵 $P\\in\\mathbb{C}^{n\\times n}$ 使得 $A=PQ$。",
+      "title": "准 Toeplitz 矩阵的行等价猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200204-4D45-RowEquivalenceToQuasiToeplitzMatrices",
+  "review_scope": {
+    "boundary_cases": "Order one has no adjacent-index obligation. The empty and full masks are allowed, and the universal input includes zero, singular, and invertible matrices.",
+    "correspondence": {
+      "conclusion": "The target asserts a same-order quasi-Toeplitz representative and an invertible left multiplier whose product is the input.",
+      "correspondence": "Finite indices encode the original row and column bounds, Boolean truth marks retained rows, and an invertible multiplier realizes row equivalence in either direction.",
+      "definitions": "An ordinary Toeplitz matrix has equal adjacent entries on every diagonal. A quasi-Toeplitz matrix is obtained from one such matrix by replacing selected whole rows with zeros.",
+      "hypotheses": "The order is a positive integer and the input is an arbitrary complex square matrix of that order, in keeping with the ambient domain of the paper.",
+      "reviewer": "site-review-RXUEqdZ4HrkF805Q9hLenCS9MuzyGW--RJFX4ae4uJ0",
+      "scope": "The frozen positive proposition covers the full separately numbered Conjecture Five dot Two, with every matrix rank and every positive order.",
+      "source_statement": "Conjecture Five dot Two on page sixteen asks whether every square matrix has a quasi-Toeplitz representative in its row-equivalence class."
+    },
+    "dependencies": "The target uses Mathlib complex numbers, finite square matrices, multiplication, and units. Source definitions and the row-equivalence interpretation come from pages one, sixteen, and eight of the paper.",
+    "domains": "Natural numbers with positive size, complex square matrices on finite row and column indices, and Boolean functions on the row index set.",
+    "nonvacuity": "Positive orders and inputs exist. The zero matrix has the empty-mask representative, and invertible inputs are row equivalent to the identity.",
+    "preparer": "site-publication-509436474f748e0eae73ef95687b08b7329ebbc8",
+    "reviewer": "site-review-RXUEqdZ4HrkF805Q9hLenCS9MuzyGW--RJFX4ae4uJ0",
+    "source_sha256": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799",
+    "target_digest": "f64cea1cb05d37f12c5cec692aec397e4b7de28c3d1bec476dee9e68960ec9f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ignacio García-Marco",
+      "Irene Márquez-Corbella",
+      "Daniel Seco"
+    ],
+    "locator": "Page sixteen, Section Five dot Two, Conjecture Five dot Two and the definition of quasi-Toeplitz matrices immediately preceding it. The Toeplitz definition is in Equation One on page one. The proof of Proposition Four dot Three on page eight expresses row operations using an invertible left multiplier.",
+    "path": "README.md",
+    "prior_credit": "Ignacio García-Marco, Irene Márquez-Corbella, and Daniel Seco posed the conjecture in their 2025 preprint and defined quasi-Toeplitz matrices in the preceding paragraph.",
+    "revision": "509436474f748e0eae73ef95687b08b7329ebbc8",
+    "sha256": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799"
+  },
+  "source_digest": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799",
+  "sources": {
+    "README.md": {
+      "sha256": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ A : Matrix (Fin n) (Fin n) ℂ,\n      ∃ (Q T P : Matrix (Fin n) (Fin n) ℂ) (keep : Fin n → Bool),\n        (∀ (i j : Fin n) (hi : i.val + 1 < n) (hj : j.val + 1 < n),\n          T i j = T ⟨i.val + 1, hi⟩ ⟨j.val + 1, hj⟩) ∧\n        (∀ i j, Q i j = (if keep i = true then T i j else 0)) ∧\n        IsUnit P ∧ A = P * Q\n",
+    "state": "preparing",
+    "target_digest": "f64cea1cb05d37f12c5cec692aec397e4b7de28c3d1bec476dee9e68960ec9f4"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one is included. Order zero is outside the stated positive-size domain. All ranks from zero to full rank are included.",
+      "clause": "positive-sizes-and-all-complex-matrices",
+      "conclusion": "For every matrix in the stated domain the existential conclusion must produce a same-order row-equivalent representative.",
+      "definitions": "Rows and columns are each indexed by a finite set of size equal to the order of the matrix, and entries are complex numbers.",
+      "dependencies": "The complex matrix convention is stated in the introduction of the paper and represented by the standard Mathlib matrix and complex types.",
+      "hypotheses": "The size is a positive natural number. The input may have any rank and the target imposes no further hypothesis on its entries.",
+      "nonvacuity": "Positive orders have square complex matrices, including the zero matrix and the identity, so the universal input range is inhabited.",
+      "quantifiers": "The dimension is universally quantified first. The input is universally quantified at each positive dimension before any witness is chosen.",
+      "scope_and_credit": "Page sixteen gives the universal input in Conjecture Five dot Two by García-Marco, Márquez-Corbella, and Seco.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one there is no successor pair, and the diagonal condition holds for every one-entry matrix.",
+      "clause": "ordinary-toeplitz-diagonals",
+      "conclusion": "The underlying matrix has the same order as the input and satisfies the original adjacent-diagonal criterion.",
+      "definitions": "The successor is applied to both indices, so the condition is constant along each ordinary diagonal without wraparound.",
+      "dependencies": "Equation One on page one supplies the condition. Subtracting one from each paper index gives the finite indices in Lean.",
+      "hypotheses": "The entry equality is required only where both successor indices exist. There is no invertibility condition on the Toeplitz witness.",
+      "nonvacuity": "Constant-entry matrices and the identity satisfy the diagonal condition at each positive order.",
+      "quantifiers": "Each input has its own Toeplitz witness. Equality of adjacent entries is required for every pair of indices with in-range successors.",
+      "scope_and_credit": "The definition is Equation One in the same paper by García-Marco, Márquez-Corbella, and Seco.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rule includes first and last rows and columns, and permits an already-zero row to be retained.",
+      "clause": "quasi-toeplitz-whole-row-mask",
+      "conclusion": "Every entry of the representative is accounted for by the row-wise rule, giving precisely the source definition of quasi-Toeplitz.",
+      "definitions": "A true Boolean retains the entire corresponding row of the Toeplitz matrix. A false Boolean replaces the entire row by zeros.",
+      "dependencies": "The definition directly preceding Conjecture Five dot Two permits replacing whole rows by zero rows. Subtracting one transports the set of retained indices to a Boolean function.",
+      "hypotheses": "The underlying matrix is Toeplitz. The Boolean depends on the row index alone, and both matrices are complex and have the input order.",
+      "nonvacuity": "For a fixed Toeplitz matrix and retained row set the rule defines the representative entry by entry, including for singular matrices.",
+      "quantifiers": "The representative, its underlying Toeplitz matrix, and the Boolean function are chosen after the input. The entry equation covers every row and column.",
+      "scope_and_credit": "The authors introduce this definition on page sixteen immediately before their conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one the two possible Boolean functions realize the empty and full sets. The zero input is represented by the empty selection and an identity left multiplier.",
+      "clause": "unrestricted-retained-row-set",
+      "conclusion": "The target allows both extreme masks and retains every intermediate choice in the source definition.",
+      "definitions": "A constant false function selects no rows and produces the zero matrix. A constant true function selects every row and produces the original Toeplitz matrix.",
+      "dependencies": "The source permits replacing a choice of rows by zeros. The frozen manuscript explicitly records both extreme choices.",
+      "hypotheses": "The row selection requires only the index domain specified by the matrix size. No row is required in advance to be kept or discarded.",
+      "nonvacuity": "A zero representative and any ordinary Toeplitz representative are available under the respective extreme masks at every positive order.",
+      "quantifiers": "The existential Boolean function can range over all subsets of the finite row set, with no cardinality restriction.",
+      "scope_and_credit": "The boundary convention follows from the authors’ replacement construction and its scope over all matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero input works with the identity and the zero representative. A full-rank input can use the identity as representative and the input as multiplier.",
+      "clause": "invertible-left-multiplier",
+      "conclusion": "The input is the left multiplier times the representative. Applying the inverse sends the input back to the representative, which is precisely row equivalence.",
+      "definitions": "A unit of the algebra of square matrices is an invertible matrix. Multiplication on the left acts by linear combinations of rows.",
+      "dependencies": "The proof of Proposition Four dot Three on page eight displays an invertible left multiplier times the reduced row echelon form. The target uses ordinary matrix multiplication over the complex field.",
+      "hypotheses": "Invertibility is required of the left multiplier. The input and its representative may be singular.",
+      "nonvacuity": "The identity is an invertible multiplier at every positive size, and the relation admits both singular and invertible inputs.",
+      "quantifiers": "The same-order multiplier is chosen existentially for each input along with the quasi-Toeplitz representative and its witnesses.",
+      "scope_and_credit": "The row-equivalence conclusion is Conjecture Five dot Two on page sixteen. The cited row-echelon calculation explains the representation used in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9aac84378a909b4afa32de847adc74fb0e38f034a4860eb89174c54af2c9b11b",
+  "repository": "lean4human/L4H-20261211-200204-4D45-RowEquivalenceToQuasiToeplitzMatrices",
+  "reviewer_operation": "site-review-RXUEqdZ4HrkF805Q9hLenCS9MuzyGW--RJFX4ae4uJ0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture Five dot Two on page sixteen supplies the universal row-equivalence claim, and the preceding paragraph supplies the full quasi-Toeplitz definition. Equation One on page one fixes the adjacent-diagonal condition, and the proof of Proposition Four dot Three illustrates row equivalence by an invertible left multiplier. The frozen proposition covers every positive order and all complex square matrices, allows every mask of retained rows, and asserts the positive claim with the representative on the right of the multiplier.",
+  "source_digest": "ac3fd45a4517f14f6f09f721714592eb62509b406df20033943dd7a674b64799",
+  "target_id": "proposition"
+}
